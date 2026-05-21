@@ -1,0 +1,44 @@
+[project]
+name = "find-evil-ir-agent"
+version = "0.0.1"
+description = "Autonomous incident-response agent for the SANS FIND EVIL! hackathon. Extends Protocol SIFT with a LangGraph multi-agent pipeline plus a misalignment-evaluation layer."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Ma'alona Mafaufau" },
+]
+keywords = [
+  "incident-response",
+  "autonomous-agents",
+  "langgraph",
+  "sift",
+  "ai-safety",
+  "misalignment-evaluation",
+]
+
+dependencies = [
+  # Pinned at first push during scaffold phase; will lock to specific versions
+  # in pyproject.toml before submission.
+  "anthropic",
+  "langgraph",
+  "langchain",
+  "pydantic",
+  "rich",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "pytest-asyncio",
+  "ruff",
+  "mypy",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
